@@ -1,0 +1,30 @@
+{
+  "name": "techstore",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "setup": "npm install --workspaces",
+    "start": "pm2 start ecosystem.config.js",
+    "stop": "pm2 stop ecosystem.config.js",
+    "restart": "pm2 restart ecosystem.config.js",
+    "migrate": "node database/migrate.js",
+    "seed": "node database/seed.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check-syntax.js"
+  },
+  "workspaces": [
+    "backend/services/authentication",
+    "backend/services/user",
+    "backend/services/product",
+    "backend/services/order"
+  ],
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "pm2": "^6.0.14"
+  }
+}

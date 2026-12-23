@@ -1,0 +1,26 @@
+# Template for deploying the source application behind a reverse proxy.
+# Replace environment variables in the deployment pipeline; no AWS resources are defined here.
+
+upstream techstore_auth { server ${BACKEND_HOST}:3001; }
+upstream techstore_user { server ${BACKEND_HOST}:3002; }
+upstream techstore_product { server ${BACKEND_HOST}:3003; }
+upstream techstore_order { server ${BACKEND_HOST}:3004; }
+
+server {
+  listen 80;
+  server_name _;
+  root /var/www/techstore/frontend;
+  index index.html;
+
+  location /api/auth/ { proxy_pass http://techstore_auth; }
+  location /api/users/ { proxy_pass http://techstore_user; }
+  location /api/admin/users/ { proxy_pass http://techstore_user; }
+  location /api/products/ { proxy_pass http://techstore_product; }
+  location /api/categories { proxy_pass http://techstore_product; }
+  location /api/admin/products/ { proxy_pass http://techstore_product; }
+  location /api/cart/ { proxy_pass http://techstore_order; }
+  location /api/orders/ { proxy_pass http://techstore_order; }
+  location /api/admin/orders/ { proxy_pass http://techstore_order; }
+
+  location / { try_files $uri $uri/ /index.html; }
+}

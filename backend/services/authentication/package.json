@@ -1,0 +1,1 @@
+{"name":"techstore-authentication","version":"1.0.0","main":"src/server.js","dependencies":{"bcrypt":"^6.0.0","dotenv":"^16.4.7","express":"^4.21.2","jsonwebtoken":"^9.0.2","pg":"^8.13.1"},"scripts":{"start":"node src/server.js","test":"node --test"}}
